@@ -1,0 +1,17 @@
+// Módulo nativo local do Guizhrei (Expo Modules API).
+// O plugin do Expo configura Kotlin, SDKs e a dependência do expo-modules-core.
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'expo.modules.guizhreishield'
+version = '1.0.0'
+
+android {
+  namespace "expo.modules.guizhreishield"
+  defaultConfig {
+    versionCode 1
+    versionName "1.0.0"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Guizhrei",
+    "slug": "guizhrei",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0E1116",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.guizhrei.app"
+    },
+    "android": {
+      "package": "com.guizhrei.app"
+    },
+    "plugins": ["expo-secure-store"]
+  }
+}

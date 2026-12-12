@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+  <!-- Ler a agenda: contatos salvos passam mesmo com o Modo Blindagem (opcional) -->
+  <uses-permission android:name="android.permission.READ_CONTACTS" />
+  <!-- Notificação de "ataque detectado" (Android 13+) -->
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+  <application>
+    <!-- Bloqueio de ligações: ativado quando o usuário escolhe o Guizhrei
+         como app de identificação de chamadas e spam -->
+    <service
+      android:name="expo.modules.guizhreishield.ShieldCallScreeningService"
+      android:exported="true"
+      android:permission="android.permission.BIND_SCREENING_SERVICE">
+      <intent-filter>
+        <action android:name="android.telecom.CallScreeningService" />
+      </intent-filter>
+    </service>
+
+    <!-- Silenciar SMS de ataque: ativado em Configurações > Acesso a notificações -->
+    <service
+      android:name="expo.modules.guizhreishield.SmsNotificationListener"
+      android:exported="true"
+      android:label="Guizhrei: proteção contra spam de SMS"
+      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+  </application>
+</manifest>
