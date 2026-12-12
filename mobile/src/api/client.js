@@ -64,7 +64,7 @@ async function request(method, path, body) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new Error(`Sem conexão com o servidor (${API_URL}). Confira a internet e o EXPO_PUBLIC_API_URL.`);
+    throw new Error(`Sem conexão com o servidor (${API_URL}). Confira se o backend está rodando e se o endereço em "Servidor" está certo.`);
   }
 
   let data = {};
